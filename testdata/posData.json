@@ -1,0 +1,26 @@
+{
+  "customers": {
+    "standard": "Walk-in Customer",
+    "wholesale": "John Doe Wholesale"
+  },
+  "products": {
+    "standard": {
+      "name": "Oak Tree",
+      "price": 150
+    },
+    "taxable": {
+      "name": "Fertilizer Bag",
+      "price": 45
+    },
+    "limitedStock": {
+      "name": "Rare Bonsai",
+      "price": 500,
+      "maxStock": 5
+    }
+  },
+  "discounts": {
+    "validAmount": 20,
+    "validPercentage": 10,
+    "invalidAmount": 9999
+  }
+}

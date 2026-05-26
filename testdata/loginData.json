@@ -1,0 +1,51 @@
+{
+  "companies": {
+    "standard": "evergreen",
+    "nursery": "evergreen",
+    "invalid": "invalidcompany",
+    "inactive": "atlantafencecompany"
+  },
+  "validUsers": {
+    "admin": {
+      "username": "Mahananda sai kotra",
+      "email": "mahatester@yopmail.com",
+      "phone": "919381669951",
+      "password": "Maha@123",
+      "role": "admin"
+    }
+  },
+  "invalidCredentials": {
+    "incorrectPassword": {
+      "username": "admin@evergreen.com",
+      "password": "wrongPassword123"
+    },
+    "nonExistentUser": {
+      "username": "nonexistent@evergreen.com",
+      "password": "anyPassword123"
+    },
+    "deactivatedUser": {
+      "username": "deactivated@evergreen.com",
+      "password": "validPassword123"
+    },
+    "invalidEmailFormat": {
+      "username": "invalidemail.com",
+      "password": "validPassword123"
+    },
+    "invalidPhoneFormat": {
+      "username": "12345",
+      "password": "validPassword123"
+    },
+    "sqlInjection": {
+      "username": "' OR '1'='1",
+      "password": "' OR '1'='1"
+    },
+    "nosqlInjection": {
+      "username": "{\"$gt\": \"\"}",
+      "password": "{\"$gt\": \"\"}"
+    },
+    "xssPayload": {
+      "username": "<script>alert('xss')</script>",
+      "password": "<script>alert('xss')</script>"
+    }
+  }
+}
