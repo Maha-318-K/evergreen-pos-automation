@@ -1,4 +1,4 @@
-import { test as base, expect } from '@playwright/test';
+import { test as base, expect } from './networkFixture';
 import { LoginPage } from '../pages/auth/loginPage';
 import { POSPage } from '../pages/pos/posPage';
 import { POSAssertions } from '../assertions/posAssertions';

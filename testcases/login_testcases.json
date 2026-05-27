@@ -1,0 +1,1123 @@
+{
+  "module": "Login Module",
+  "all_test_cases": [
+    {
+      "id": "LOGIN_TC001",
+      "title": "Valid login with email and password",
+      "type": "Functional",
+      "priority": "Critical",
+      "automation": true,
+      "testData": {
+        "email": "mahatester@yopmail.com",
+        "password": "Maha@123"
+      },
+      "steps": [
+        "Navigate to login page",
+        "Enter valid email",
+        "Enter valid password",
+        "Click login button"
+      ],
+      "expectedResult": "User successfully logged in, redirected to dashboard/home page, session token generated and stored securely"
+    },
+    {
+      "id": "LOGIN_TC002",
+      "title": "Valid login with phone number and password",
+      "type": "Functional",
+      "priority": "Critical",
+      "automation": true,
+      "testData": {
+        "phone": "+91(938) 166-9951",
+        "password": "Maha@123"
+      },
+      "steps": [
+        "Navigate to login page",
+        "Enter valid phone number with country code",
+        "Enter valid password",
+        "Click login button"
+      ],
+      "expectedResult": "User successfully logged in, redirected to dashboard/home page"
+    },
+    {
+      "id": "LOGIN_TC003",
+      "title": "Login with incorrect password",
+      "type": "Negative",
+      "priority": "High",
+      "automation": true,
+      "testData": {
+        "email": "mahatester@yopmail.com",
+        "password": "WrongPass@123"
+      },
+      "steps": [
+        "Enter valid email",
+        "Enter incorrect password",
+        "Click login button"
+      ],
+      "expectedResult": "Error message 'Invalid email or password', user remains on login page, no session created"
+    },
+    {
+      "id": "LOGIN_TC004",
+      "title": "Login with non-existent email",
+      "type": "Negative",
+      "priority": "High",
+      "automation": true,
+      "testData": {
+        "email": "nonexistent@yopmail.com",
+        "password": "Maha@123"
+      },
+      "steps": [
+        "Enter email not registered in system",
+        "Enter any password",
+        "Click login button"
+      ],
+      "expectedResult": "Error message 'Invalid email or password', no account enumeration leak"
+    },
+    {
+      "id": "LOGIN_TC005",
+      "title": "Empty email field validation",
+      "type": "Validation",
+      "priority": "High",
+      "automation": true,
+      "testData": {
+        "email": "",
+        "password": "Maha@123"
+      },
+      "steps": [
+        "Leave email field empty",
+        "Enter valid password",
+        "Click login button"
+      ],
+      "expectedResult": "Email validation error displayed, login request not sent to backend"
+    },
+    {
+      "id": "LOGIN_TC006",
+      "title": "Empty password field validation",
+      "type": "Validation",
+      "priority": "High",
+      "automation": true,
+      "testData": {
+        "email": "mahatester@yopmail.com",
+        "password": ""
+      },
+      "steps": [
+        "Enter valid email",
+        "Leave password field empty",
+        "Click login button"
+      ],
+      "expectedResult": "Password validation error displayed, login request not sent to backend"
+    },
+    {
+      "id": "LOGIN_TC007",
+      "title": "Both email and password empty",
+      "type": "Validation",
+      "priority": "Medium",
+      "automation": true,
+      "testData": {
+        "email": "",
+        "password": ""
+      },
+      "steps": [
+        "Keep both fields empty",
+        "Click login button"
+      ],
+      "expectedResult": "Validation errors for both fields, no API call made"
+    },
+    {
+      "id": "LOGIN_TC008",
+      "title": "Remember Me functionality - email persistence",
+      "type": "Functional",
+      "priority": "High",
+      "automation": true,
+      "testData": {
+        "email": "mahatester@yopmail.com",
+        "password": "Maha@123",
+        "rememberMe": true
+      },
+      "steps": [
+        "Check 'Remember Me' checkbox",
+        "Login successfully",
+        "Logout",
+        "Navigate to login page again"
+      ],
+      "expectedResult": "Email field pre-filled with remembered email, password field empty"
+    },
+    {
+      "id": "LOGIN_TC009",
+      "title": "Remember Me - session persistence across browser close",
+      "type": "Functional",
+      "priority": "High",
+      "automation": false,
+      "testData": {
+        "email": "mahatester@yopmail.com",
+        "password": "Maha@123",
+        "rememberMe": true
+      },
+      "steps": [
+        "Login with Remember Me checked",
+        "Close browser completely",
+        "Reopen browser and navigate to application"
+      ],
+      "expectedResult": "User remains logged in, no re-login required, valid session restored"
+    },
+    {
+      "id": "LOGIN_TC010",
+      "title": "Logout functionality",
+      "type": "Functional",
+      "priority": "Critical",
+      "automation": true,
+      "testData": {},
+      "steps": [
+        "Login with valid credentials",
+        "Click logout button",
+        "Try to access protected page"
+      ],
+      "expectedResult": "User logged out, session destroyed, redirected to login page, protected pages inaccessible"
+    },
+    {
+      "id": "LOGIN_TC011",
+      "title": "Session expiration after inactivity",
+      "type": "Session",
+      "priority": "Critical",
+      "automation": true,
+      "testData": {
+        "sessionTimeout": "30 minutes"
+      },
+      "steps": [
+        "Login successfully",
+        "Leave page idle for session timeout period",
+        "Try to perform any action"
+      ],
+      "expectedResult": "Session expires, user redirected to login page with session timeout message"
+    },
+    {
+      "id": "LOGIN_TC012",
+      "title": "Token validation on protected API calls",
+      "type": "Security",
+      "priority": "Critical",
+      "automation": true,
+      "testData": {},
+      "steps": [
+        "Login and capture auth token",
+        "Modify token value slightly",
+        "Make API request with tampered token"
+      ],
+      "expectedResult": "API returns 401 Unauthorized, no data returned"
+    },
+    {
+      "id": "LOGIN_TC013",
+      "title": "Expired token handling",
+      "type": "Security",
+      "priority": "Critical",
+      "automation": true,
+      "testData": {},
+      "steps": [
+        "Login and capture auth token",
+        "Wait for token expiry",
+        "Make API request with expired token"
+      ],
+      "expectedResult": "API returns 401, frontend redirects to login page"
+    },
+    {
+      "id": "LOGIN_TC014",
+      "title": "Browser back button after logout",
+      "type": "Security",
+      "priority": "High",
+      "automation": false,
+      "testData": {},
+      "steps": [
+        "Login successfully",
+        "Logout",
+        "Click browser back button"
+      ],
+      "expectedResult": "User cannot access previous authenticated page, redirected to login or shows cached page without sensitive data"
+    },
+    {
+      "id": "LOGIN_TC015",
+      "title": "Multiple failed login attempts - account lockout",
+      "type": "Security",
+      "priority": "Critical",
+      "automation": true,
+      "testData": {
+        "maxAttempts": 5,
+        "lockoutDuration": "15 minutes"
+      },
+      "steps": [
+        "Attempt login with valid email and wrong password 5 times",
+        "Try 6th attempt with correct password"
+      ],
+      "expectedResult": "Account locked after 5 failures, 6th attempt fails with lockout message even with correct password"
+    },
+    {
+      "id": "LOGIN_TC016",
+      "title": "Password field masking",
+      "type": "UX",
+      "priority": "Medium",
+      "automation": false,
+      "testData": {},
+      "steps": [
+        "Enter password in password field",
+        "Observe character display"
+      ],
+      "expectedResult": "Password characters masked with bullets or asterisks, not visible as plain text"
+    },
+    {
+      "id": "LOGIN_TC017",
+      "title": "Show/Hide password toggle",
+      "type": "Functional",
+      "priority": "Medium",
+      "automation": true,
+      "testData": {
+        "password": "Maha@123"
+      },
+      "steps": [
+        "Enter password",
+        "Click show/hide icon",
+        "Verify password visibility"
+      ],
+      "expectedResult": "Password toggles between masked and visible correctly"
+    },
+    {
+      "id": "LOGIN_TC018",
+      "title": "Enter key submission on login form",
+      "type": "Functional",
+      "priority": "Medium",
+      "automation": true,
+      "testData": {
+        "email": "mahatester@yopmail.com",
+        "password": "Maha@123"
+      },
+      "steps": [
+        "Enter valid email and password",
+        "Press Enter key"
+      ],
+      "expectedResult": "Login form submits successfully, user logged in"
+    },
+    {
+      "id": "LOGIN_TC019",
+      "title": "SQL Injection attempt in email field",
+      "type": "Security",
+      "priority": "Critical",
+      "automation": true,
+      "testData": {
+        "email": "' OR '1'='1",
+        "password": "anything"
+      },
+      "steps": [
+        "Enter SQL injection payload in email field",
+        "Enter any password",
+        "Submit login"
+      ],
+      "expectedResult": "Login fails, no SQL error messages exposed, application handles input safely"
+    },
+    {
+      "id": "LOGIN_TC020",
+      "title": "XSS attack in email field",
+      "type": "Security",
+      "priority": "Critical",
+      "automation": true,
+      "testData": {
+        "email": "<script>alert('XSS')</script>",
+        "password": "Maha@123"
+      },
+      "steps": [
+        "Enter XSS payload in email field",
+        "Enter password",
+        "Submit and check error message rendering"
+      ],
+      "expectedResult": "Script not executed, input properly sanitized/encoded in error response"
+    },
+    {
+      "id": "LOGIN_TC021",
+      "title": "Password exposure in network requests",
+      "type": "Security",
+      "priority": "Critical",
+      "automation": true,
+      "testData": {
+        "email": "mahatester@yopmail.com",
+        "password": "Maha@123"
+      },
+      "steps": [
+        "Open browser dev tools network tab",
+        "Submit login form",
+        "Inspect login API request payload"
+      ],
+      "expectedResult": "Password encrypted or hashed in request body, not sent as plain text"
+    },
+    {
+      "id": "LOGIN_TC022",
+      "title": "Direct URL access after logout",
+      "type": "Security",
+      "priority": "Critical",
+      "automation": true,
+      "testData": {},
+      "steps": [
+        "Login and note dashboard URL",
+        "Logout",
+        "Paste dashboard URL directly in browser"
+      ],
+      "expectedResult": "Redirected to login page, cannot access protected page without valid session"
+    },
+    {
+      "id": "LOGIN_TC023",
+      "title": "Copy-paste in password field",
+      "type": "Functional",
+      "priority": "Low",
+      "automation": false,
+      "testData": {
+        "password": "Maha@123"
+      },
+      "steps": [
+        "Copy password from external source",
+        "Paste into password field using Ctrl+V",
+        "Login"
+      ],
+      "expectedResult": "Password pasted successfully, login works"
+    },
+    {
+      "id": "LOGIN_TC024",
+      "title": "Login button loading state",
+      "type": "UI",
+      "priority": "Medium",
+      "automation": true,
+      "testData": {},
+      "steps": [
+        "Enter credentials",
+        "Click login button",
+        "Observe button state during API call"
+      ],
+      "expectedResult": "Login button disabled, shows loading spinner, prevents multiple submissions"
+    },
+    {
+      "id": "LOGIN_TC025",
+      "title": "Concurrent login sessions from different browsers",
+      "type": "Session",
+      "priority": "High",
+      "automation": false,
+      "testData": {
+        "email": "mahatester@yopmail.com",
+        "password": "Maha@123"
+      },
+      "steps": [
+        "Login in Chrome",
+        "Login in Firefox with same credentials",
+        "Perform actions in both sessions"
+      ],
+      "expectedResult": "Both sessions active simultaneously, or expected single session behavior as per requirement"
+    },
+    {
+      "id": "LOGIN_TC026",
+      "title": "Session fixation attack prevention",
+      "type": "Security",
+      "priority": "Critical",
+      "automation": true,
+      "testData": {},
+      "steps": [
+        "Get session ID from login page before authentication",
+        "Login with valid credentials",
+        "Check if session ID changed"
+      ],
+      "expectedResult": "New session ID generated after successful authentication, old session ID invalidated"
+    },
+    {
+      "id": "LOGIN_TC027",
+      "title": "API failure handling - 500 error",
+      "type": "Resilience",
+      "priority": "High",
+      "automation": true,
+      "testData": {},
+      "steps": [
+        "Mock login API to return 500 error",
+        "Submit valid credentials"
+      ],
+      "expectedResult": "User-friendly error message 'Something went wrong, please try again', login button re-enabled"
+    },
+    {
+      "id": "LOGIN_TC028",
+      "title": "API failure handling - network timeout",
+      "type": "Resilience",
+      "priority": "High",
+      "automation": true,
+      "testData": {},
+      "steps": [
+        "Simulate slow network causing timeout",
+        "Submit login credentials"
+      ],
+      "expectedResult": "Timeout error message displayed, no partial session created"
+    },
+    {
+      "id": "LOGIN_TC029",
+      "title": "Email field - leading/trailing whitespace handling",
+      "type": "Validation",
+      "priority": "Medium",
+      "automation": true,
+      "testData": {
+        "email": "  mahatester@yopmail.com  ",
+        "password": "Maha@123"
+      },
+      "steps": [
+        "Enter email with leading and trailing spaces",
+        "Enter valid password",
+        "Submit login"
+      ],
+      "expectedResult": "Whitespace trimmed automatically, login successful"
+    },
+    {
+      "id": "LOGIN_TC030",
+      "title": "Email field case insensitivity",
+      "type": "Functional",
+      "priority": "Medium",
+      "automation": true,
+      "testData": {
+        "email": "MAHATESter@yopmail.com",
+        "password": "Maha@123"
+      },
+      "steps": [
+        "Enter email in mixed/upper case",
+        "Enter valid password",
+        "Submit login"
+      ],
+      "expectedResult": "Login successful, email treated case-insensitively"
+    },
+    {
+      "id": "LOGIN_TC031",
+      "title": "Special characters in password validation",
+      "type": "Negative",
+      "priority": "Medium",
+      "automation": true,
+      "testData": {
+        "email": "mahatester@yopmail.com",
+        "password": "Maha@123"
+      },
+      "steps": [
+        "Enter valid email",
+        "Enter password with special characters but incorrect",
+        "Submit"
+      ],
+      "expectedResult": "Authentication fails with generic error message"
+    },
+    {
+      "id": "LOGIN_TC032",
+      "title": "Rate limiting on login endpoint",
+      "type": "Security",
+      "priority": "High",
+      "automation": true,
+      "testData": {},
+      "steps": [
+        "Send 100 rapid login requests from same IP",
+        "Monitor response codes"
+      ],
+      "expectedResult": "Rate limiting triggered after threshold, returns 429 Too Many Requests"
+    },
+    {
+      "id": "LOGIN_TC033",
+      "title": "Refresh token rotation",
+      "type": "Security",
+      "priority": "Critical",
+      "automation": true,
+      "testData": {},
+      "steps": [
+        "Login and obtain refresh token",
+        "Use refresh token to get new access token",
+        "Use old refresh token again"
+      ],
+      "expectedResult": "Old refresh token invalidated after use, second attempt fails"
+    },
+    {
+      "id": "LOGIN_TC034",
+      "title": "HTTPS enforcement check",
+      "type": "Security",
+      "priority": "Critical",
+      "automation": true,
+      "testData": {},
+      "steps": [
+        "Try accessing login page via HTTP instead of HTTPS",
+        "Submit credentials"
+      ],
+      "expectedResult": "Redirected to HTTPS, or secure flag enforced, no credentials transmitted over HTTP"
+    },
+    {
+      "id": "LOGIN_TC035",
+      "title": "Password change after login - session invalidation",
+      "type": "Session",
+      "priority": "High",
+      "automation": true,
+      "testData": {},
+      "steps": [
+        "Login with current password",
+        "Change password from profile settings",
+        "Perform action requiring authentication"
+      ],
+      "expectedResult": "Session continues or user prompted to re-login based on security policy, old session token invalidated"
+    },
+    {
+      "id": "LOGIN_TC036",
+      "title": "Mobile view - responsive login form",
+      "type": "Mobile",
+      "priority": "High",
+      "automation": false,
+      "testData": {
+        "viewport": "375x667"
+      },
+      "steps": [
+        "Open login page on mobile device or emulator",
+        "Verify all elements visible and tappable",
+        "Complete login flow"
+      ],
+      "expectedResult": "Form renders correctly, keyboard appears for inputs, login works on touch"
+    },
+    {
+      "id": "LOGIN_TC037",
+      "title": "Biometric login after session expiry",
+      "type": "Mobile",
+      "priority": "Medium",
+      "automation": false,
+      "testData": {},
+      "steps": [
+        "Login with credentials",
+        "Enable biometric login",
+        "Let session expire",
+        "Use biometric to re-authenticate"
+      ],
+      "expectedResult": "Biometric re-authentication works, new session created"
+    },
+    {
+      "id": "LOGIN_TC038",
+      "title": "Cross-browser - Chrome/Firefox/Safari/Edge",
+      "type": "CrossBrowser",
+      "priority": "High",
+      "automation": false,
+      "testData": {},
+      "steps": [
+        "Perform complete login flow on Chrome, Firefox, Safari, Edge",
+        "Verify all functionality works consistently"
+      ],
+      "expectedResult": "Login works identically across all major browsers"
+    },
+    {
+      "id": "LOGIN_TC039",
+      "title": "LocalStorage/SessionStorage cleanup on logout",
+      "type": "Security",
+      "priority": "High",
+      "automation": true,
+      "testData": {},
+      "steps": [
+        "Login and inspect localStorage/sessionStorage",
+        "Logout",
+        "Re-inspect storage"
+      ],
+      "expectedResult": "All auth-related items cleared from storage, no sensitive data left behind"
+    },
+    {
+      "id": "LOGIN_TC040",
+      "title": "Token stored securely - HttpOnly flag",
+      "type": "Security",
+      "priority": "Critical",
+      "automation": true,
+      "testData": {},
+      "steps": [
+        "Login and inspect cookies",
+        "Check token cookie attributes"
+      ],
+      "expectedResult": "Auth token cookie has HttpOnly flag, Secure flag, SameSite flag set"
+    },
+    {
+      "id": "LOGIN_TC041",
+      "title": "Login with large input values",
+      "type": "Validation",
+      "priority": "Low",
+      "automation": true,
+      "testData": {
+        "email": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa@test.com",
+        "password": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+      },
+      "steps": [
+        "Enter extremely long email and password",
+        "Submit"
+      ],
+      "expectedResult": "Input properly truncated or rejected, no crashes or performance issues"
+    },
+    {
+      "id": "LOGIN_TC042",
+      "title": "Concurrent API requests during login",
+      "type": "Functional",
+      "priority": "Medium",
+      "automation": true,
+      "testData": {},
+      "steps": [
+        "Click login button multiple times rapidly",
+        "Observe API calls"
+      ],
+      "expectedResult": "Only one authentication request sent, duplicate requests prevented"
+    },
+    {
+      "id": "LOGIN_TC043",
+      "title": "Account locked - unlock after timeout",
+      "type": "Functional",
+      "priority": "High",
+      "automation": true,
+      "testData": {
+        "maxAttempts": 5,
+        "lockoutDuration": "15 minutes"
+      },
+      "steps": [
+        "Trigger account lock by 5 failed attempts",
+        "Wait for lockout duration",
+        "Login with correct credentials"
+      ],
+      "expectedResult": "Account unlocked automatically after timeout, login successful"
+    },
+    {
+      "id": "LOGIN_TC044",
+      "title": "Login attempts counter reset on successful login",
+      "type": "Security",
+      "priority": "High",
+      "automation": true,
+      "testData": {},
+      "steps": [
+        "Fail login 3 times",
+        "Login successfully with correct credentials",
+        "Fail login again with wrong password"
+      ],
+      "expectedResult": "Failure counter reset, user gets full attempts again after successful login"
+    },
+    {
+      "id": "LOGIN_TC045",
+      "title": "Email format validation - missing @ symbol",
+      "type": "Validation",
+      "priority": "Medium",
+      "automation": true,
+      "testData": {
+        "email": "mahatesteryopmail.com",
+        "password": "Maha@123"
+      },
+      "steps": [
+        "Enter email without @ symbol",
+        "Enter password",
+        "Submit"
+      ],
+      "expectedResult": "Client-side validation error for invalid email format"
+    }
+  ],
+  "smoke_test_cases": [
+    {
+      "id": "LOGIN_TC001",
+      "title": "Valid login with email and password",
+      "type": "Functional",
+      "priority": "Critical",
+      "automation": true,
+      "testData": {
+        "email": "mahatester@yopmail.com",
+        "password": "Maha@123"
+      },
+      "steps": [
+        "Navigate to login page",
+        "Enter valid email",
+        "Enter valid password",
+        "Click login button"
+      ],
+      "expectedResult": "User successfully logged in, redirected to dashboard/home page, session token generated and stored securely"
+    },
+    {
+      "id": "LOGIN_TC002",
+      "title": "Valid login with phone number and password",
+      "type": "Functional",
+      "priority": "Critical",
+      "automation": true,
+      "testData": {
+        "phone": "+91(938) 166-9951",
+        "password": "Maha@123"
+      },
+      "steps": [
+        "Navigate to login page",
+        "Enter valid phone number with country code",
+        "Enter valid password",
+        "Click login button"
+      ],
+      "expectedResult": "User successfully logged in, redirected to dashboard/home page"
+    },
+    {
+      "id": "LOGIN_TC003",
+      "title": "Login with incorrect password",
+      "type": "Negative",
+      "priority": "High",
+      "automation": true,
+      "testData": {
+        "email": "mahatester@yopmail.com",
+        "password": "WrongPass@123"
+      },
+      "steps": [
+        "Enter valid email",
+        "Enter incorrect password",
+        "Click login button"
+      ],
+      "expectedResult": "Error message 'Invalid email or password', user remains on login page, no session created"
+    },
+    {
+      "id": "LOGIN_TC010",
+      "title": "Logout functionality",
+      "type": "Functional",
+      "priority": "Critical",
+      "automation": true,
+      "testData": {},
+      "steps": [
+        "Login with valid credentials",
+        "Click logout button",
+        "Try to access protected page"
+      ],
+      "expectedResult": "User logged out, session destroyed, redirected to login page, protected pages inaccessible"
+    },
+    {
+      "id": "LOGIN_TC011",
+      "title": "Session expiration after inactivity",
+      "type": "Session",
+      "priority": "Critical",
+      "automation": true,
+      "testData": {
+        "sessionTimeout": "30 minutes"
+      },
+      "steps": [
+        "Login successfully",
+        "Leave page idle for session timeout period",
+        "Try to perform any action"
+      ],
+      "expectedResult": "Session expires, user redirected to login page with session timeout message"
+    },
+    {
+      "id": "LOGIN_TC015",
+      "title": "Multiple failed login attempts - account lockout",
+      "type": "Security",
+      "priority": "Critical",
+      "automation": true,
+      "testData": {
+        "maxAttempts": 5,
+        "lockoutDuration": "15 minutes"
+      },
+      "steps": [
+        "Attempt login with valid email and wrong password 5 times",
+        "Try 6th attempt with correct password"
+      ],
+      "expectedResult": "Account locked after 5 failures, 6th attempt fails with lockout message even with correct password"
+    },
+    {
+      "id": "LOGIN_TC019",
+      "title": "SQL Injection attempt in email field",
+      "type": "Security",
+      "priority": "Critical",
+      "automation": true,
+      "testData": {
+        "email": "' OR '1'='1",
+        "password": "anything"
+      },
+      "steps": [
+        "Enter SQL injection payload in email field",
+        "Enter any password",
+        "Submit login"
+      ],
+      "expectedResult": "Login fails, no SQL error messages exposed, application handles input safely"
+    }
+  ],
+  "sanity_test_cases": [
+    {
+      "id": "LOGIN_TC001",
+      "title": "Valid login with email and password",
+      "type": "Functional",
+      "priority": "Critical",
+      "automation": true,
+      "testData": {
+        "email": "mahatester@yopmail.com",
+        "password": "Maha@123"
+      },
+      "steps": [
+        "Navigate to login page",
+        "Enter valid email",
+        "Enter valid password",
+        "Click login button"
+      ],
+      "expectedResult": "User successfully logged in, redirected to dashboard/home page, session token generated and stored securely"
+    },
+    {
+      "id": "LOGIN_TC002",
+      "title": "Valid login with phone number and password",
+      "type": "Functional",
+      "priority": "Critical",
+      "automation": true,
+      "testData": {
+        "phone": "+91(938) 166-9951",
+        "password": "Maha@123"
+      },
+      "steps": [
+        "Navigate to login page",
+        "Enter valid phone number with country code",
+        "Enter valid password",
+        "Click login button"
+      ],
+      "expectedResult": "User successfully logged in, redirected to dashboard/home page"
+    },
+    {
+      "id": "LOGIN_TC003",
+      "title": "Login with incorrect password",
+      "type": "Negative",
+      "priority": "High",
+      "automation": true,
+      "testData": {
+        "email": "mahatester@yopmail.com",
+        "password": "WrongPass@123"
+      },
+      "steps": [
+        "Enter valid email",
+        "Enter incorrect password",
+        "Click login button"
+      ],
+      "expectedResult": "Error message 'Invalid email or password', user remains on login page, no session created"
+    },
+    {
+      "id": "LOGIN_TC008",
+      "title": "Remember Me functionality - email persistence",
+      "type": "Functional",
+      "priority": "High",
+      "automation": true,
+      "testData": {
+        "email": "mahatester@yopmail.com",
+        "password": "Maha@123",
+        "rememberMe": true
+      },
+      "steps": [
+        "Check 'Remember Me' checkbox",
+        "Login successfully",
+        "Logout",
+        "Navigate to login page again"
+      ],
+      "expectedResult": "Email field pre-filled with remembered email, password field empty"
+    },
+    {
+      "id": "LOGIN_TC010",
+      "title": "Logout functionality",
+      "type": "Functional",
+      "priority": "Critical",
+      "automation": true,
+      "testData": {},
+      "steps": [
+        "Login with valid credentials",
+        "Click logout button",
+        "Try to access protected page"
+      ],
+      "expectedResult": "User logged out, session destroyed, redirected to login page, protected pages inaccessible"
+    },
+    {
+      "id": "LOGIN_TC014",
+      "title": "Browser back button after logout",
+      "type": "Security",
+      "priority": "High",
+      "automation": false,
+      "testData": {},
+      "steps": [
+        "Login successfully",
+        "Logout",
+        "Click browser back button"
+      ],
+      "expectedResult": "User cannot access previous authenticated page, redirected to login or shows cached page without sensitive data"
+    },
+    {
+      "id": "LOGIN_TC027",
+      "title": "API failure handling - 500 error",
+      "type": "Resilience",
+      "priority": "High",
+      "automation": true,
+      "testData": {},
+      "steps": [
+        "Mock login API to return 500 error",
+        "Submit valid credentials"
+      ],
+      "expectedResult": "User-friendly error message 'Something went wrong, please try again', login button re-enabled"
+    }
+  ],
+  "regression_test_cases": [
+    {
+      "id": "LOGIN_TC001",
+      "title": "Valid login with email and password",
+      "type": "Functional",
+      "priority": "Critical",
+      "automation": true,
+      "testData": {
+        "email": "mahatester@yopmail.com",
+        "password": "Maha@123"
+      },
+      "steps": [
+        "Navigate to login page",
+        "Enter valid email",
+        "Enter valid password",
+        "Click login button"
+      ],
+      "expectedResult": "User successfully logged in, redirected to dashboard/home page, session token generated and stored securely"
+    },
+    {
+      "id": "LOGIN_TC002",
+      "title": "Valid login with phone number and password",
+      "type": "Functional",
+      "priority": "Critical",
+      "automation": true,
+      "testData": {
+        "phone": "+91(938) 166-9951",
+        "password": "Maha@123"
+      },
+      "steps": [
+        "Navigate to login page",
+        "Enter valid phone number with country code",
+        "Enter valid password",
+        "Click login button"
+      ],
+      "expectedResult": "User successfully logged in, redirected to dashboard/home page"
+    },
+    {
+      "id": "LOGIN_TC003",
+      "title": "Login with incorrect password",
+      "type": "Negative",
+      "priority": "High",
+      "automation": true,
+      "testData": {
+        "email": "mahatester@yopmail.com",
+        "password": "WrongPass@123"
+      },
+      "steps": [
+        "Enter valid email",
+        "Enter incorrect password",
+        "Click login button"
+      ],
+      "expectedResult": "Error message 'Invalid email or password', user remains on login page, no session created"
+    },
+    {
+      "id": "LOGIN_TC008",
+      "title": "Remember Me functionality - email persistence",
+      "type": "Functional",
+      "priority": "High",
+      "automation": true,
+      "testData": {
+        "email": "mahatester@yopmail.com",
+        "password": "Maha@123",
+        "rememberMe": true
+      },
+      "steps": [
+        "Check 'Remember Me' checkbox",
+        "Login successfully",
+        "Logout",
+        "Navigate to login page again"
+      ],
+      "expectedResult": "Email field pre-filled with remembered email, password field empty"
+    },
+    {
+      "id": "LOGIN_TC010",
+      "title": "Logout functionality",
+      "type": "Functional",
+      "priority": "Critical",
+      "automation": true,
+      "testData": {},
+      "steps": [
+        "Login with valid credentials",
+        "Click logout button",
+        "Try to access protected page"
+      ],
+      "expectedResult": "User logged out, session destroyed, redirected to login page, protected pages inaccessible"
+    },
+    {
+      "id": "LOGIN_TC011",
+      "title": "Session expiration after inactivity",
+      "type": "Session",
+      "priority": "Critical",
+      "automation": true,
+      "testData": {
+        "sessionTimeout": "30 minutes"
+      },
+      "steps": [
+        "Login successfully",
+        "Leave page idle for session timeout period",
+        "Try to perform any action"
+      ],
+      "expectedResult": "Session expires, user redirected to login page with session timeout message"
+    },
+    {
+      "id": "LOGIN_TC015",
+      "title": "Multiple failed login attempts - account lockout",
+      "type": "Security",
+      "priority": "Critical",
+      "automation": true,
+      "testData": {
+        "maxAttempts": 5,
+        "lockoutDuration": "15 minutes"
+      },
+      "steps": [
+        "Attempt login with valid email and wrong password 5 times",
+        "Try 6th attempt with correct password"
+      ],
+      "expectedResult": "Account locked after 5 failures, 6th attempt fails with lockout message even with correct password"
+    },
+    {
+      "id": "LOGIN_TC019",
+      "title": "SQL Injection attempt in email field",
+      "type": "Security",
+      "priority": "Critical",
+      "automation": true,
+      "testData": {
+        "email": "' OR '1'='1",
+        "password": "anything"
+      },
+      "steps": [
+        "Enter SQL injection payload in email field",
+        "Enter any password",
+        "Submit login"
+      ],
+      "expectedResult": "Login fails, no SQL error messages exposed, application handles input safely"
+    },
+    {
+      "id": "LOGIN_TC022",
+      "title": "Direct URL access after logout",
+      "type": "Security",
+      "priority": "Critical",
+      "automation": true,
+      "testData": {},
+      "steps": [
+        "Login and note dashboard URL",
+        "Logout",
+        "Paste dashboard URL directly in browser"
+      ],
+      "expectedResult": "Redirected to login page, cannot access protected page without valid session"
+    },
+    {
+      "id": "LOGIN_TC032",
+      "title": "Rate limiting on login endpoint",
+      "type": "Security",
+      "priority": "High",
+      "automation": true,
+      "testData": {},
+      "steps": [
+        "Send 100 rapid login requests from same IP",
+        "Monitor response codes"
+      ],
+      "expectedResult": "Rate limiting triggered after threshold, returns 429 Too Many Requests"
+    },
+    {
+      "id": "LOGIN_TC034",
+      "title": "HTTPS enforcement check",
+      "type": "Security",
+      "priority": "Critical",
+      "automation": true,
+      "testData": {},
+      "steps": [
+        "Try accessing login page via HTTP instead of HTTPS",
+        "Submit credentials"
+      ],
+      "expectedResult": "Redirected to HTTPS, or secure flag enforced, no credentials transmitted over HTTP"
+    },
+    {
+      "id": "LOGIN_TC040",
+      "title": "Token stored securely - HttpOnly flag",
+      "type": "Security",
+      "priority": "Critical",
+      "automation": true,
+      "testData": {},
+      "steps": [
+        "Login and inspect cookies",
+        "Check token cookie attributes"
+      ],
+      "expectedResult": "Auth token cookie has HttpOnly flag, Secure flag, SameSite flag set"
+    }
+  ]
+}

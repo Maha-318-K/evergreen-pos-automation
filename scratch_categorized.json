@@ -1,0 +1,225 @@
+{
+  "total": 69,
+  "smoke": [
+    {
+      "id": "TC_POS_001",
+      "scenario": "Verify successful login to the Standard POS Portal using valid credentials"
+    },
+    {
+      "id": "TC_POS_002",
+      "scenario": "Verify successful login to Nursery POS Portal using valid Email and slug"
+    },
+    {
+      "id": "TC_POS_003",
+      "scenario": "Verify successful login to Nursery POS Portal using valid US Phone Number"
+    }
+  ],
+  "regression": [
+    {
+      "id": "TC_POS_001",
+      "scenario": "Verify successful login to the Standard POS Portal using valid credentials"
+    },
+    {
+      "id": "TC_POS_002",
+      "scenario": "Verify successful login to Nursery POS Portal using valid Email and slug"
+    },
+    {
+      "id": "TC_POS_003",
+      "scenario": "Verify successful login to Nursery POS Portal using valid US Phone Number"
+    },
+    {
+      "id": "TC_POS_004",
+      "scenario": "Verify redirection to Field Technician dashboard based on role"
+    },
+    {
+      "id": "TC_POS_005",
+      "scenario": "Verify Remember Me option persists credentials across page reloads"
+    },
+    {
+      "id": "TC_POS_006",
+      "scenario": "Verify automatic redirection when valid session token exists in cookies/storage"
+    },
+    {
+      "id": "TC_NEG_001",
+      "scenario": "Verify login fails with invalid password for existing username"
+    },
+    {
+      "id": "TC_NEG_002",
+      "scenario": "Verify login fails with non-existent username/email"
+    },
+    {
+      "id": "TC_NEG_003",
+      "scenario": "Verify login fails for deactivated user in Standard Portal"
+    },
+    {
+      "id": "TC_NEG_004",
+      "scenario": "Verify login fails for suspended/deleted user in Nursery Portal"
+    },
+    {
+      "id": "TC_NEG_005",
+      "scenario": "Verify login fails when company slug is invalid"
+    },
+    {
+      "id": "TC_NEG_006",
+      "scenario": "Verify login fails when company database status is inactive"
+    },
+    {
+      "id": "TC_NEG_007",
+      "scenario": "Verify SQL/NoSQL injection payload is blocked in username and password fields"
+    },
+    {
+      "id": "TC_NEG_009",
+      "scenario": "Verify error handled when API server is down"
+    },
+    {
+      "id": "TC_NEG_010",
+      "scenario": "Verify login with expired temporary password is blocked (Force Reset)"
+    },
+    {
+      "id": "TC_UI_005",
+      "scenario": "Verify Forgot Password link redirection"
+    },
+    {
+      "id": "TC_API_001",
+      "scenario": "Verify /nus-user/login API response schema for successful authentication"
+    },
+    {
+      "id": "TC_SES_003",
+      "scenario": "Verify session cleanup on logout"
+    },
+    {
+      "id": "TC_SES_004",
+      "scenario": "Verify session token expiration forces user to log in again"
+    },
+    {
+      "id": "TC_DB_001",
+      "scenario": "Verify multi-tenant database routing based on company slug"
+    },
+    {
+      "id": "TC_EDG_008",
+      "scenario": "Verify force password change workflow on first login (Temporary Password)"
+    }
+  ],
+  "sanity": [
+    {
+      "id": "TC_NEG_008",
+      "scenario": "Verify blank submission is blocked by frontend validation"
+    },
+    {
+      "id": "TC_VAL_001",
+      "scenario": "Verify real-time validation for invalid Email formats"
+    },
+    {
+      "id": "TC_VAL_002",
+      "scenario": "Verify real-time validation for invalid US Phone formats"
+    },
+    {
+      "id": "TC_VAL_004",
+      "scenario": "Verify stripping of all whitespace from password during submission"
+    },
+    {
+      "id": "TC_VAL_008",
+      "scenario": "Verify real-time validation error clearing on valid inputs"
+    },
+    {
+      "id": "TC_UI_002",
+      "scenario": "Verify password mask toggle (Visibility Icons)"
+    },
+    {
+      "id": "TC_UI_003",
+      "scenario": "Verify Login Button states (Active, Disabled/Loading)"
+    },
+    {
+      "id": "TC_UI_008",
+      "scenario": "Verify placeholder text presence in input fields"
+    }
+  ],
+  "security": [
+    {
+      "id": "TC_NEG_007",
+      "scenario": "Verify SQL/NoSQL injection payload is blocked in username and password fields"
+    },
+    {
+      "id": "TC_API_002",
+      "scenario": "Verify API response headers for Security controls"
+    },
+    {
+      "id": "TC_API_006",
+      "scenario": "Verify CORS config restricts unauthorized origins"
+    },
+    {
+      "id": "TC_API_008",
+      "scenario": "Verify JWT token header signature structure and alg"
+    },
+    {
+      "id": "TC_SEC_001",
+      "scenario": "Verify password field values are hashed in DB and not readable as plain text"
+    },
+    {
+      "id": "TC_SEC_002",
+      "scenario": "Verify login endpoint rate limiting is applied (Brute-Force check)"
+    },
+    {
+      "id": "TC_SEC_003",
+      "scenario": "Verify JWT tokens cannot be forged or altered"
+    },
+    {
+      "id": "TC_SEC_004",
+      "scenario": "Verify credentials transmission is secure (HTTPS)"
+    },
+    {
+      "id": "TC_SEC_005",
+      "scenario": "Verify XSS payloads in fields are sanitized or safely rendered"
+    },
+    {
+      "id": "TC_SEC_006",
+      "scenario": "Verify sensitive parameters like passwords are not printed in console or server logs"
+    },
+    {
+      "id": "TC_SEC_007",
+      "scenario": "Verify password comparison uses constant-time comparison to prevent timing attacks"
+    },
+    {
+      "id": "TC_SEC_008",
+      "scenario": "Verify login response does not return sensitive properties in user object"
+    }
+  ],
+  "api": [
+    {
+      "id": "TC_API_001",
+      "scenario": "Verify /nus-user/login API response schema for successful authentication"
+    },
+    {
+      "id": "TC_API_002",
+      "scenario": "Verify API response headers for Security controls"
+    },
+    {
+      "id": "TC_API_003",
+      "scenario": "Verify API response status when required request payload fields are missing"
+    },
+    {
+      "id": "TC_API_004",
+      "scenario": "Verify API response time and latency SLA"
+    },
+    {
+      "id": "TC_API_005",
+      "scenario": "Verify REST verbs constraints on login route"
+    },
+    {
+      "id": "TC_API_006",
+      "scenario": "Verify CORS config restricts unauthorized origins"
+    },
+    {
+      "id": "TC_API_007",
+      "scenario": "Verify response Content-Type is application/json"
+    },
+    {
+      "id": "TC_API_008",
+      "scenario": "Verify JWT token header signature structure and alg"
+    },
+    {
+      "id": "TC_SEC_008",
+      "scenario": "Verify login response does not return sensitive properties in user object"
+    }
+  ]
+}

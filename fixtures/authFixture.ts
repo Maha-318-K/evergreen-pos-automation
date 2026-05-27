@@ -1,10 +1,16 @@
-import { test as base, expect } from '@playwright/test';
+import { test as base, expect } from './networkFixture';
+
 import { LoginPage } from '../pages/auth/loginPage';
-import { LoginAssertions } from '../assertions/loginAssertions';
+
+import { LoginAssertions }
+from '../assertions/loginAssertions';
 
 type Fixtures = {
+
   loginPage: LoginPage;
+
   loginAssertions: LoginAssertions;
+
 };
 
 export const test = base.extend<Fixtures>({
@@ -17,9 +23,10 @@ export const test = base.extend<Fixtures>({
 
   },
 
-  loginAssertions: async ({ page, loginPage }, use) => {
+  loginAssertions: async ({ page }, use) => {
 
-    const loginAssertions = new LoginAssertions(page, loginPage);
+    const loginAssertions =
+      new LoginAssertions(page);
 
     await use(loginAssertions);
 

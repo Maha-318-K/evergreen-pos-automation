@@ -3,10 +3,14 @@ export const LoginLocators = {
   standard: {
     usernameInput: '#username',
     passwordInput: '#password',
-    submitButton: 'button.login-button',
+    submitButton: 'button[type="submit"]',
     errorMessage: 'p.error-message',
     logo: 'a[href="/"] img',
     companyLabel: 'label[htmlfor="username"]', // standard login has custom border class
+    forgotPasswordLink: 'a[href*="forgot-password"]',
+    rememberMeCheckbox: '#remember',
+    visibilityOnIcon: 'svg[data-testid="VisibilityIcon"]',
+    visibilityOffIcon: 'svg[data-testid="VisibilityOffIcon"]',
   },
 
   // Selectors for Nursery POS Login Portal

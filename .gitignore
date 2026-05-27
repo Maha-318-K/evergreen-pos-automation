@@ -149,4 +149,7 @@ dist
 vite.config.js.timestamp-*
 vite.config.ts.timestamp-*
 .vite/
->>>>>>> fb550e8799eb3a973cc2a919a34238fcadaeb3dd
+
+# Allure
+allure-results/
+allure-report/
